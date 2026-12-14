@@ -1,26 +1,30 @@
-class Animal{
-    void walk(){
-        System.out.println("I am walking");
+import java.util.Scanner;
+
+abstract class Book {
+    String title;
+
+    abstract void setTitle(String s);
+
+    String getTitle() {
+        return title;
     }
 }
 
-class Bird extends Animal {
-    void fly() {
-        System.out.println("I am flying");
-    }
+class MyBook extends Book {
 
-    void sing() {
-        System.out.println("I am singing");
+    @Override
+    public void setTitle(String s) {
+        this.title = s;
     }
 }
 
 public class Solution_1 {
-
     public static void main(String[] args) {
-        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
-        Bird bird = new Bird();
-        bird.walk();
-        bird.fly();
-        bird.sing();
+        Scanner sc = new Scanner(System.in);
+        String title = sc.nextLine();
+        MyBook myBook = new MyBook();
+        myBook.setTitle(title);
+        System.out.println("The title is: " + myBook.getTitle());
     }
+    
 }

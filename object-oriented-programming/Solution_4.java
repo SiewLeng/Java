@@ -1,34 +1,42 @@
-class Sports {
-    String getName() {
-        return "Generic Sports";
-    }
+import java.util.*;
 
-    void getNumberOfTeamMembers(){
-        System.out.println( "Each team has n players in " + getName() );
-    }
+interface AdvancedArithmetic {
+  int divisor_sum(int n);
 }
 
-class Soccer extends Sports {
-    @Override
-    protected String getName() {
-        return "Soccer Class";
-    }
-
-    @Override
-    protected void getNumberOfTeamMembers(){ 
-        System.out.println( "Each team has 11 players in " + getName() );
+class MyCalculator implements AdvancedArithmetic {
+    public int divisor_sum(int n) {
+        int divisor = 1;
+        int sum = 0;
+        while (divisor <= n) {
+            if (n % divisor == 0) {
+                sum += divisor;
+            }
+            divisor += 1;
+        }
+        return sum;
     }
 }
-
 
 public class Solution_4 {
-    public static void main(String[] args) {
-        Sports sports = new Sports();
-        Soccer soccer = new Soccer();
-        System.out.println(sports.getName());
-        sports.getNumberOfTeamMembers();
-        System.out.println(soccer.getName());
-        soccer.getNumberOfTeamMembers();
+
+    public static void main(String []args){
+        MyCalculator my_calculator = new MyCalculator();
+        System.out.print("I implemented: ");
+        ImplementedInterfaceNames(my_calculator);
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.print(my_calculator.divisor_sum(n) + "\n");
+      	sc.close();
     }
-    
+    /*
+     *  ImplementedInterfaceNames method takes an object and prints the name of the interfaces it implemented
+     */
+    static void ImplementedInterfaceNames(Object o){
+        Class[] theInterfaces = o.getClass().getInterfaces();
+        for (int i = 0; i < theInterfaces.length; i++){
+            String interfaceName = theInterfaces[i].getName();
+            System.out.println(interfaceName);
+        }
+    }
 }
