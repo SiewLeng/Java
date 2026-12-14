@@ -26,7 +26,7 @@ class StudentForQueue {
     }
 }
 
-class CheckerForStudentQueue implements Comparator<StudentForQueue> {
+class StudentForQueueComparator implements Comparator<StudentForQueue> {
     @Override
     public int compare(StudentForQueue a, StudentForQueue b) {
         int compareCGPA = Double.compare(a.getCGPA(), b.getCGPA());
@@ -48,12 +48,8 @@ public class Solution_15 {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt(); // number of testcases
         sc.nextLine();
-
-        CheckerForStudentQueue checker = new CheckerForStudentQueue();
-        Comparator<StudentForQueue> comparator = (a, b) -> {
-            return checker.compare(a, b);
-        };
-        PriorityQueue<StudentForQueue> queue = new PriorityQueue<>(10, comparator);
+        
+        PriorityQueue<StudentForQueue> queue = new PriorityQueue<>(10, new StudentForQueueComparator());
         for (int i = 0; i < n; i++) {
             String input = sc.nextLine();
             if (input.compareTo("SERVED") == 0) {
