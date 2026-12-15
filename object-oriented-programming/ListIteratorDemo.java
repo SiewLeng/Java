@@ -1,5 +1,4 @@
-
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -50,7 +49,7 @@ public class ListIteratorDemo {
     }
 
     public static void main(String[] args) {
-        List<Integer> nums = new ArrayList<>();
+        List<Integer> nums = new LinkedList<>();
         for (int i = 0; i <= 4; i++) {
             nums.add(i);
         }
