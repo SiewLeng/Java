@@ -1,6 +1,6 @@
-import java.util.Scanner;
-
 // https://www.hackerrank.com/challenges/java-exception-handling/problem?isFullScreen=true
+
+import java.util.Scanner;
 
 class MyCalculator {
     long power(int n, int p) throws Exception {
