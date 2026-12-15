@@ -9,7 +9,6 @@ public class Solution_8 {
     public static void printString(List<Object> array) {
         ListIterator<Object> it = array.listIterator();
         // null => 42 => 10 => ### => Hello => Java => null
-        boolean print = false;
         while (it.hasNext()) {
             Object element = it.next();
             if (element instanceof String) {
