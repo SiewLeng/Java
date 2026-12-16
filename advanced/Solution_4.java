@@ -22,9 +22,9 @@ class Prime {
 
     static void checkPrime(int...array) {
         String out = IntStream.of(array)
-                .filter(Prime::isPrime)
-                .mapToObj(Integer::toString)
-                .collect(Collectors.joining(" "));
+            .filter(Prime::isPrime)
+            .mapToObj(Integer::toString)
+            .collect(Collectors.joining(" "));
         System.out.println(out);
     }
 }
