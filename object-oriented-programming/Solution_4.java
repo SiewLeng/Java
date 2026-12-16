@@ -1,3 +1,5 @@
+// https://www.hackerrank.com/challenges/java-interface/problem?isFullScreen=true
+
 import java.util.*;
 
 interface AdvancedArithmetic {
