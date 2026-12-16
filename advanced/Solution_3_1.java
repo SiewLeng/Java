@@ -2,7 +2,7 @@
 
 import java.util.Scanner;
 
-public class Solution_3 {
+public class Solution_3_1 {
     static class Inner {
         private class Private {
             private boolean powerof2(int num) {
@@ -19,8 +19,8 @@ public class Solution_3 {
     public static void main(String[] args) {
         try(Scanner sc = new Scanner(System.in)) {
             int num = sc.nextInt();
-            // don't need to create Solution_3 to access new Inner() 
-            // since this method belongs to all instances of Solution_3
+            // don't need to create Solution_3_1 to access new Inner() 
+            // since this method belongs to all instances of Solution_3_1
             Inner.Private o = new Inner().new Private();
             if (o.powerof2(num)) System.out.println(num + " is power of 2");
             else System.out.println(num + " is not a power of 2");
