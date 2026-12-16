@@ -3,7 +3,6 @@
 import java.util.Scanner;
 
 public class Solution_3 {
-
     static class Inner {
         private class Private {
             private boolean powerof2(int num) {
