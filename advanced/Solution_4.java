@@ -1,11 +1,10 @@
+// https://www.hackerrank.com/challenges/prime-checker/problem?isFullScreen=true
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
-// https://www.hackerrank.com/challenges/prime-checker/problem?isFullScreen=true
 
 class Prime {
     static boolean isPrime(int num) {
