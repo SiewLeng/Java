@@ -1,12 +1,19 @@
+// https://www.hackerrank.com/challenges/java-annotations/problem?isFullScreen=true
+
 import java.lang.annotation.*;
 import java.lang.reflect.*;
 import java.util.*;
 
-@Target(ElementType.METHOD) // Restricts this annotation so it can only be applied to methods
-@Retention(RetentionPolicy.RUNTIME) // Tells the compiler and JVM to keep this annotation available at runtime, so you can inspect it using Java Reflection
-@interface FamilyBudget { // Declares the custom annotation type.
-	String userRole() default "GUEST"; // element of FamilyBudget annotation with default value
-	int budgetLimit() default 0; // element of FamilyBudget annotation with default value
+@Target(ElementType.METHOD) 
+// Restricts this annotation so it can only be applied to methods
+@Retention(RetentionPolicy.RUNTIME) 
+// Tells the compiler and JVM to keep this annotation available at runtime, so you can inspect it using Java Reflection
+@interface FamilyBudget { 
+    // Declares the custom annotation type.
+	String userRole() default "GUEST"; 
+    // element of FamilyBudget annotation with default value
+	int budgetLimit() default 0; 
+    // element of FamilyBudget annotation with default value
 }
 
 class FamilyMember {
@@ -33,7 +40,7 @@ public class Solution_8 {
 			String role = in.next();
 			int spend = in.nextInt();
 			try {
-				Class annotatedClass = FamilyMember.class;
+				Class<FamilyMember> annotatedClass = FamilyMember.class;
 				Method[] methods = annotatedClass.getMethods();
 				for (Method method : methods) {
 					if (method.isAnnotationPresent(FamilyBudget.class)) {
@@ -43,7 +50,7 @@ public class Solution_8 {
 						int budgetLimit = family.budgetLimit();
 						if (userRole.equals(role)) {
 							if(spend <= budgetLimit){
-								method.invoke(new FamilyMember(), budgetLimit, spend);
+								method.invoke(annotatedClass.getDeclaredConstructor().newInstance(), budgetLimit, spend);
 							} else {
 								System.out.println("Budget Limit Over");
 							}
