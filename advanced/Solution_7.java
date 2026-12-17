@@ -150,26 +150,7 @@ class FancyVisitor extends TreeVis {
 }
 
 public class Solution_7 {
-
-    public static List<List<Integer>> getPartnerEdges(Set<List<Integer>> edges, int nodeIndex) {
-        List<List<Integer>> partners = new ArrayList<>();
-        for (List<Integer> edge : edges) {
-            if (edge.get(0) == nodeIndex) partners.add(edge);
-            if (edge.get(1) == nodeIndex) partners.add(edge);
-        }
-        return partners;
-    }
-
-    public static boolean isParentNode(Set<List<Integer>> edges, int nodeIndex) {
-        int count = 0;
-         for (List<Integer> edge : edges) {
-            if (edge.get(0) == nodeIndex) count += 1;
-            if (edge.get(1) == nodeIndex) count += 1;
-        }
-        if (nodeIndex == 0) return (count == 1);
-        return (count > 1);
-    }
-  
+    
     public static Tree solve() throws Exception {
         //read the tree from STDIN and return its root as a return value of this function
         try(Scanner sc = new Scanner(System.in)) {
@@ -182,11 +163,19 @@ public class Solution_7 {
             for (int i = 0; i < numOfNodes; i++) {
                 colorOfNodes[i] = sc.nextInt() == 0 ? Color.RED : Color.GREEN;
             }
-            Set<List<Integer>> edges = new HashSet<>();
+            Map<Integer, Set<Integer>> map = new HashMap<>();
             for (int i = 0; i < numOfNodes - 1; i++) {
-                int edge1 = sc.nextInt() - 1;
-                int edge2 = sc.nextInt() - 1;
-                edges.add(List.of(edge1, edge2));
+                int u = sc.nextInt() - 1;
+                int v = sc.nextInt() - 1;
+                if (map.get(u) == null) {
+                    map.put(u, new HashSet<>());
+                }
+                map.get(u).add(v);
+                 if (map.get(v) == null) {
+                    map.put(v, new HashSet<>());
+                }
+                map.get(v).add(u);
+                
             }
             Tree root = numOfNodes > 1 ? 
                 new TreeNode(valueOfNodes[0], colorOfNodes[0], 0) : new TreeLeaf(valueOfNodes[0], colorOfNodes[0], 0);
@@ -196,20 +185,20 @@ public class Solution_7 {
                 Queue<Integer> queue = new ArrayDeque<>();
                 queue.add(0);
                 while (!queue.isEmpty()) {
-                    int parentIndex = queue.remove();
-                    List<List<Integer>> partnerEdges = getPartnerEdges(edges, parentIndex);
-                    for (List<Integer> edge : partnerEdges) {
-                        int childIndex = edge.get(0) == parentIndex ? edge.get(1) : edge.get(0);
+                    int index = queue.remove();
+                    Set<Integer> childrenIndex = map.get(index);
+                    for (int childIndex: childrenIndex) {
+                        map.get(childIndex).remove(index);
+                        boolean hasChildren = !map.get(childIndex).isEmpty();
                         Tree child;
-                       if (isParentNode(edges, childIndex)) {
-                            child = new TreeNode(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth()+1);
-                       } else {
-                            child = new TreeLeaf(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth()+1);
-                       }
-                       nodes[childIndex] = child;
-                       ((TreeNode)nodes[parentIndex]).addChild(child);
-                       edges.remove(edge);
-                       queue.add(childIndex);
+                        if (hasChildren) {
+                            child = new TreeNode(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[index].getDepth() + 1);
+                        } else {
+                            child = new TreeLeaf(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[index].getDepth() + 1);
+                        }
+                        nodes[childIndex] = child;
+                        ((TreeNode)nodes[index]).addChild(child);
+                        queue.add(childIndex);
                     }
                 }
             }
