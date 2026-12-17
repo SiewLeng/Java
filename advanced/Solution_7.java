@@ -150,7 +150,7 @@ class FancyVisitor extends TreeVis {
 }
 
 public class Solution_7 {
-    
+
     public static Tree solve() throws Exception {
         //read the tree from STDIN and return its root as a return value of this function
         try(Scanner sc = new Scanner(System.in)) {
@@ -164,6 +164,8 @@ public class Solution_7 {
                 colorOfNodes[i] = sc.nextInt() == 0 ? Color.RED : Color.GREEN;
             }
             Map<Integer, Set<Integer>> map = new HashMap<>();
+            // key = node index
+            // values = a set of neighbor index 
             for (int i = 0; i < numOfNodes - 1; i++) {
                 int u = sc.nextInt() - 1;
                 int v = sc.nextInt() - 1;
