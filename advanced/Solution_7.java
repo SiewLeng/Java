@@ -76,12 +76,12 @@ abstract class TreeVis
 }
 
 class SumInLeavesVisitor extends TreeVis {
-    private int result = 0;
+    private long result = 0;
     
     @Override
     public int getResult() {
       	//implement this
-        return result;
+        return (int) result;
     }
     
     @Override
@@ -97,19 +97,20 @@ class SumInLeavesVisitor extends TreeVis {
 }
 
 class ProductOfRedNodesVisitor extends TreeVis {
-    private int result = 1;
+    private static final int MOD = 1_000_000_007;
+    private long result = 1;
     
     @Override
     public int getResult() {
       	//implement this
-        return result;
+        return (int) result;
     }
     
     @Override
     public void visitNode(TreeNode node) {
       	//implement this
         if (node.getColor() == Color.RED) {
-            result *= node.getValue();
+            result = (result * node.getValue()) % MOD;
         }
     }
     
@@ -117,7 +118,7 @@ class ProductOfRedNodesVisitor extends TreeVis {
     public void visitLeaf(TreeLeaf leaf) {
       	//implement this
         if (leaf.getColor() == Color.RED) {
-            result *= leaf.getValue();
+           result = (result * leaf.getValue()) % MOD;
         }
     }
 }
@@ -149,6 +150,25 @@ class FancyVisitor extends TreeVis {
 }
 
 public class Solution_7 {
+
+    public static List<List<Integer>> getPartnerEdges(Set<List<Integer>> edges, int nodeIndex) {
+        List<List<Integer>> partners = new ArrayList<>();
+        for (List<Integer> edge : edges) {
+            if (edge.get(0) == nodeIndex) partners.add(edge);
+            if (edge.get(1) == nodeIndex) partners.add(edge);
+        }
+        return partners;
+    }
+
+    public static boolean isParentNode(Set<List<Integer>> edges, int nodeIndex) {
+        int count = 0;
+         for (List<Integer> edge : edges) {
+            if (edge.get(0) == nodeIndex) count += 1;
+            if (edge.get(1) == nodeIndex) count += 1;
+        }
+        if (nodeIndex == 0) return (count == 1);
+        return (count > 1);
+    }
   
     public static Tree solve() throws Exception {
         //read the tree from STDIN and return its root as a return value of this function
@@ -162,33 +182,38 @@ public class Solution_7 {
             for (int i = 0; i < numOfNodes; i++) {
                 colorOfNodes[i] = sc.nextInt() == 0 ? Color.RED : Color.GREEN;
             }
-        Map<Integer, List<Integer>> childrenMap = new TreeMap<>();
+            Set<List<Integer>> edges = new HashSet<>();
             for (int i = 0; i < numOfNodes - 1; i++) {
-                int parent = sc.nextInt() - 1;
-                int child = sc.nextInt() - 1;
-                if (!childrenMap.containsKey(parent)) {
-                    childrenMap.put(parent, new ArrayList<>(List.of(child)));
-                } else {
-                    childrenMap.get(parent).add(child);
-                }
+                int edge1 = sc.nextInt() - 1;
+                int edge2 = sc.nextInt() - 1;
+                edges.add(List.of(edge1, edge2));
             }
-            Tree[] nodes = new Tree[numOfNodes]; 
-            for (int parentIndex: childrenMap.keySet()) {
-                if (parentIndex == 0) {
-                    nodes[parentIndex] = new TreeNode(valueOfNodes[parentIndex], colorOfNodes[parentIndex], 0);
-                }
-                for (int childIndex: childrenMap.get(parentIndex)) {
-                    if (childrenMap.get(childIndex) != null) {
-                        // child node is also parent node
-                        nodes[childIndex] = new TreeNode(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth() + 1);
-                    } else {
-                        // child node is leaf node
-                        nodes[childIndex] = new TreeLeaf(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth() + 1);
+            Tree root = numOfNodes > 1 ? 
+                new TreeNode(valueOfNodes[0], colorOfNodes[0], 0) : new TreeLeaf(valueOfNodes[0], colorOfNodes[0], 0);
+            Tree[] nodes = new Tree[numOfNodes];
+            nodes[0] = root;
+            if (root instanceof TreeNode) {
+                Queue<Integer> queue = new ArrayDeque<>();
+                queue.add(0);
+                while (!queue.isEmpty()) {
+                    int parentIndex = queue.remove();
+                    List<List<Integer>> partnerEdges = getPartnerEdges(edges, parentIndex);
+                    for (List<Integer> edge : partnerEdges) {
+                        int childIndex = edge.get(0) == parentIndex ? edge.get(1) : edge.get(0);
+                        Tree child;
+                       if (isParentNode(edges, childIndex)) {
+                            child = new TreeNode(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth()+1);
+                       } else {
+                            child = new TreeLeaf(valueOfNodes[childIndex], colorOfNodes[childIndex], nodes[parentIndex].getDepth()+1);
+                       }
+                       nodes[childIndex] = child;
+                       ((TreeNode)nodes[parentIndex]).addChild(child);
+                       edges.remove(edge);
+                       queue.add(childIndex);
                     }
-                    ((TreeNode)nodes[parentIndex]).addChild(nodes[childIndex]);   
                 }
             }
-            return nodes[0];
+            return root;
         } 
     }
 
@@ -202,9 +227,9 @@ public class Solution_7 {
       	root.accept(vis2);
       	root.accept(vis3);
 
-      	int res1 = vis1.getResult();
-      	int res2 = vis2.getResult();
-      	int res3 = vis3.getResult();
+      	long res1 = vis1.getResult();
+      	long res2 = vis2.getResult();
+      	long res3 = vis3.getResult();
 
       	System.out.println(res1);
      	System.out.println(res2);
