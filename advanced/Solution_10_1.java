@@ -7,7 +7,7 @@ interface PerformOperation {
     boolean test(int n);
 }
 
-public class Solution_10 {
+public class Solution_10_1 {
 
     public static PerformOperation getOperation (int optionNumber) throws Exception {
         PerformOperation isOdd = (n) -> n%2 == 1;
