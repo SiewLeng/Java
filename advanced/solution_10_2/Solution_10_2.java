@@ -1,4 +1,5 @@
 // https://www.hackerrank.com/challenges/java-lambda-expressions/problem?isFullScreen=true
+package solution_10_2;
 
 import java.util.Scanner;
 

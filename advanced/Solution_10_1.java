@@ -2,6 +2,8 @@
 
 import java.util.Scanner;
 
+import solution_10_2.PerformOperation;
+
 @FunctionalInterface
 interface PerformOperation {
     boolean test(int n);
