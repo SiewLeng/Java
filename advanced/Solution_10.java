@@ -59,7 +59,7 @@ public class Solution_10 {
                         result = test? "PRIME": "COMPOSITE";
                         break;
                     case 3:
-                        result = test? "PALINDROME": "NON PALINDROME";
+                        result = test? "PALINDROME": "NOT PALINDROME";
                         break;
                     default:
                         throw new Exception("Invalid number option");
