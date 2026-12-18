@@ -50,20 +50,12 @@ public class Solution_10 {
                 int optionNumber = sc.nextInt();
                 int n = sc.nextInt();
                 boolean test = getOperation(optionNumber).test(n);
-                String result;
-                switch (optionNumber) {
-                    case 1:
-                        result = test? "ODD": "EVEN";
-                        break;
-                    case 2:
-                        result = test? "PRIME": "COMPOSITE";
-                        break;
-                    case 3:
-                        result = test? "PALINDROME": "NOT PALINDROME";
-                        break;
-                    default:
-                        throw new Exception("Invalid number option");
-                }
+                String result = switch (optionNumber) {
+                    case 1 -> test? "ODD": "EVEN";
+                    case 2 -> test? "PRIME": "COMPOSITE";
+                    case 3 -> test? "PALINDROME": "NOT PALINDROME";
+                    default -> throw new Exception("Invalid number option");
+                };
                 System.out.println(result);
             }
         } catch (Exception e) {
