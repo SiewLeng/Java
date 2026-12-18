@@ -59,7 +59,7 @@ public class Solution_10_2 {
         };
         return operation;
     }
-
+    
     public static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
             int testCasesNumber = sc.nextInt();
