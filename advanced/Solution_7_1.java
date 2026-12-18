@@ -149,7 +149,7 @@ class FancyVisitor extends TreeVis {
     }
 }
 
-public class Solution_7 {
+public class Solution_7_1 {
 
     public static Tree solve() throws Exception {
         //read the tree from STDIN and return its root as a return value of this function
