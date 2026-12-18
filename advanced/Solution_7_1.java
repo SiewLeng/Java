@@ -207,6 +207,7 @@ public class Solution_7_1 {
             return root;
         } 
     }
+    
     public static void main(String[] args) throws Exception {
       	Tree root = solve();
 		SumInLeavesVisitor vis1 = new SumInLeavesVisitor();
