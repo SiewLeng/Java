@@ -97,7 +97,8 @@ class SumInLeavesVisitor extends TreeVis {
 }
 
 class ProductOfRedNodesVisitor extends TreeVis {
-    private static final int MOD = 1_000_000_007;
+    // private static final int MOD = 1_000_000_007;
+    private static final int MOD = Math.powExact(10, 9) + 7;
     private long result = 1;
     
     @Override
